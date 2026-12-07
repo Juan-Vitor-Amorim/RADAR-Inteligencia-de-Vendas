@@ -49,6 +49,7 @@ O projeto busca transformar dados de vendas, estoque e ocorrências operacionais
 - Python
 - Pandas
 - PostgreSQL
+- brModelo
 - SQL
 - Power BI
 - Git e GitHub
