@@ -42,9 +42,9 @@ As chaves primárias identificam individualmente os registros de cada tabela. As
 | `produtos` | `id_categoria` | `categorias.id` |
 | `vendas` | `id_loja` | `lojas.id` |
 | `itens_venda` | `id_venda` | `vendas.id` |
-| `itens_venda` | `id_produto` | `produtos.sku` |
+| `itens_venda` | `sku_produto` | `produtos.sku` |
 | `historico_estoque` | `id_loja` | `lojas.id` |
-| `historico_estoque` | `id_produto` | `produtos.sku` |
+| `historico_estoque` | `sku_produto` | `produtos.sku` |
 | `oportunidades_perdidas` | `id_loja` | `lojas.id` |
 | `oportunidades_perdidas` | `id_motivo_perda` | `motivos_perda.id` |
 | `oportunidades_perdidas` | `sku_produto` | `produtos.sku` |
