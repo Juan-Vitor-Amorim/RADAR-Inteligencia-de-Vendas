@@ -17,7 +17,9 @@ Transformando dados operacionais em inteligência para decisões estratégicas.
 
 ---
 
-📌 [Introdução](#1-sobre-o-projeto) │ 📊 [Indicadores](#4-objetivos) │ 🛠️ [Tecnologias](#5-tecnologias) │ 📁 [Escopo](#6-escopo) │ 🗄️ [Banco de dados](#7-construção-do-banco-de-dados) │ 🏆 [Resultados](#8-resultados-esperados)
+📌 [Introdução](#1-sobre-o-projeto) │ 💡 [Origem](#2-como-surgiu-a-ideia) │ 🧠 [Problema de negócio](#3-problema-de-negócio) │ 🎯 [Indicadores](#4-objetivos)
+
+🚀 [Tecnologias](#5-tecnologias) │ 📁 [Escopo](#6-escopo) │ 🗄️ [Banco de dados](#7-construção-do-banco-de-dados) │ 🏆 [Resultados](#8-resultados-esperados)
 
 ---
 
@@ -30,6 +32,8 @@ Transformando dados operacionais em inteligência para decisões estratégicas.
 O RADAR é um projeto de Business Intelligence desenvolvido para analisar o desempenho comercial e identificar oportunidades de vendas não realizadas em uma rede fictícia de varejo.
 
 A proposta é transformar dados operacionais em informações estratégicas, permitindo identificar problemas, encontrar padrões e avaliar oportunidades de melhoria nos resultados das lojas.
+
+[📖 Voltar ao sumário](#sumario)
 
 ## 💡 2. Como surgiu a ideia
 
@@ -45,6 +49,8 @@ Resolvi colocar a ideia em prática por conta própria, transformando a proposta
 
 O que começou como uma ideia de melhoria operacional se tornou um projeto envolvendo modelagem de dados, banco de dados relacional, SQL, Python, análise de dados e Business Intelligence.
 
+[📖 Voltar ao sumário](#sumario)
+
 ## 🧠 3. Problema de negócio
 
 A empresa possui dificuldades para identificar e mensurar o impacto de problemas operacionais sobre suas oportunidades comerciais.
@@ -59,6 +65,8 @@ O RADAR busca organizar essas informações para responder perguntas como:
 - Qual é o valor financeiro potencial das oportunidades perdidas?
 - Quanto dessas oportunidades consegue ser recuperado posteriormente?
 
+[📖 Voltar ao sumário](#sumario)
+
 ## 🎯 4. Objetivos
 
 - Analisar o desempenho comercial das lojas.
@@ -67,6 +75,8 @@ O RADAR busca organizar essas informações para responder perguntas como:
 - Estimar o valor potencial das oportunidades.
 - Monitorar indicadores de recuperação de vendas.
 - Desenvolver recomendações orientadas por dados.
+
+[📖 Voltar ao sumário](#sumario)
 
 ## 🚀 5. Tecnologias
 
@@ -78,6 +88,8 @@ O RADAR busca organizar essas informações para responder perguntas como:
 - Power BI
 - Git e GitHub
 
+[📖 Voltar ao sumário](#sumario)
+
 ## 📁 6. Escopo
 
 O projeto utilizará uma base de dados fictícia, construída para simular a operação de uma rede de varejo.
@@ -88,6 +100,8 @@ O projeto utilizará uma base de dados fictícia, construída para simular a ope
 - Registros de vendas e itens vendidos.
 - Histórico de estoque.
 - Registro de oportunidades perdidas e seus respectivos motivos.
+
+[📖 Voltar ao sumário](#sumario)
 
 ## 🗄️ 7. Construção do banco de dados
 
@@ -119,6 +133,7 @@ Nessa etapa, foram identificadas oito entidades principais:
 | Oportunidades perdidas | Registro das oportunidades comerciais não concretizadas. |
 
 O resultado foi um diagrama que representa a estrutura geral do banco e como essas entidades se relacionam:
+
 <img width="1023" height="603" alt="image" src="https://github.com/user-attachments/assets/792b3296-adba-445a-b889-5cf24d8a7c04" />
 
 **VEJA MAIS EM:** `docs/modelo_conceitual.png` e `docs/modelagem_conceitual.md`.
@@ -139,8 +154,8 @@ Foram definidos:
 - Restrições de unicidade (`UNIQUE`).
 
 Essa etapa permite transformar o diagrama conceitual em uma estrutura mais próxima da implementação no banco de dados:
-<img width="739" height="688" alt="image" src="https://github.com/user-attachments/assets/d45144fc-e3de-485a-95cb-22cc63686056" />
 
+<img width="739" height="688" alt="image" src="https://github.com/user-attachments/assets/d45144fc-e3de-485a-95cb-22cc63686056" />
 
 **VEJA MAIS EM:** `docs/modelo_logico.png` e `docs/modelagem_logica.md`.
 
@@ -151,6 +166,8 @@ A próxima etapa será implementar o modelo no PostgreSQL.
 Serão criadas as oito tabelas, seus relacionamentos, restrições e regras de integridade, considerando os recursos específicos do banco de dados.
 
 Também serão tratadas nessa etapa algumas regras que não puderam ser representadas diretamente no modelo lógico devido às limitações da ferramenta de modelagem.
+
+[📖 Voltar ao sumário](#sumario)
 
 ## 📈 8. Resultados esperados
 
@@ -164,3 +181,5 @@ Ao final do desenvolvimento, o RADAR deverá apresentar uma solução analítica
 - Dashboard interativo desenvolvido no Power BI.
 
 O objetivo é demonstrar, na prática, como dados operacionais podem ser organizados, tratados e transformados em informações úteis para a tomada de decisão.
+
+[📖 Voltar ao sumário](#sumario)
