@@ -17,9 +17,15 @@ Transformando dados operacionais em inteligência para decisões estratégicas.
 
 ---
 
-📌 [Introdução](#1-sobre-o-projeto) │ 💡 [Origem](#2-como-surgiu-a-ideia) │ 🧠 [Problema de negócio](#3-problema-de-negócio) │ 🎯 [Indicadores](#4-objetivos)
+<a href="#Introdução">📌 Introdução</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+<a href="#Origem">💡 Origem</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+<a href="#Problema">🧠 Problema de negócio</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+<a href="#Objetivos">🎯 Objetivos</a>
 
-🚀 [Tecnologias](#5-tecnologias) │ 📁 [Escopo](#6-escopo) │ 🗄️ [Banco de dados](#7-construção-do-banco-de-dados) │ 🏆 [Resultados](#8-resultados-esperados)
+<a href="#Tecnologias">🚀 Tecnologias</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+<a href="#Escopo">📁 Escopo</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+<a href="#BancoDeDados">🗄️ Banco de dados</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+<a href="#Resultados">🏆 Resultados</a>
 
 ---
 
@@ -27,14 +33,16 @@ Transformando dados operacionais em inteligência para decisões estratégicas.
 
 </div>
 
+<a id="Introdução"></a>
 ## 📌 1. Sobre o projeto
 
 O RADAR é um projeto de Business Intelligence desenvolvido para analisar o desempenho comercial e identificar oportunidades de vendas não realizadas em uma rede fictícia de varejo.
 
 A proposta é transformar dados operacionais em informações estratégicas, permitindo identificar problemas, encontrar padrões e avaliar oportunidades de melhoria nos resultados das lojas.
 
-[📖 Voltar ao sumário](#sumario)
+<a href="#Sumário">📖 Voltar ao Sumário</a>
 
+<a id="Origem"></a>
 ## 💡 2. Como surgiu a ideia
 
 O RADAR surgiu a partir de uma competição interna da empresa onde trabalho, que buscava incentivar os colaboradores a apresentarem ideias de melhoria para o negócio.
@@ -49,8 +57,9 @@ Resolvi colocar a ideia em prática por conta própria, transformando a proposta
 
 O que começou como uma ideia de melhoria operacional se tornou um projeto envolvendo modelagem de dados, banco de dados relacional, SQL, Python, análise de dados e Business Intelligence.
 
-[📖 Voltar ao sumário](#sumario)
+<a href="#Sumário">📖 Voltar ao Sumário</a>
 
+<a id="Problema"></a>
 ## 🧠 3. Problema de negócio
 
 A empresa possui dificuldades para identificar e mensurar o impacto de problemas operacionais sobre suas oportunidades comerciais.
@@ -65,8 +74,9 @@ O RADAR busca organizar essas informações para responder perguntas como:
 - Qual é o valor financeiro potencial das oportunidades perdidas?
 - Quanto dessas oportunidades consegue ser recuperado posteriormente?
 
-[📖 Voltar ao sumário](#sumario)
+<a href="#Sumário">📖 Voltar ao Sumário</a>
 
+<a id="Objetivos"></a>
 ## 🎯 4. Objetivos
 
 - Analisar o desempenho comercial das lojas.
@@ -76,8 +86,9 @@ O RADAR busca organizar essas informações para responder perguntas como:
 - Monitorar indicadores de recuperação de vendas.
 - Desenvolver recomendações orientadas por dados.
 
-[📖 Voltar ao sumário](#sumario)
+<a href="#Sumário">📖 Voltar ao Sumário</a>
 
+<a id="Tecnologias"></a>
 ## 🚀 5. Tecnologias
 
 - Python
@@ -88,8 +99,9 @@ O RADAR busca organizar essas informações para responder perguntas como:
 - Power BI
 - Git e GitHub
 
-[📖 Voltar ao sumário](#sumario)
+<a href="#Sumário">📖 Voltar ao Sumário</a>
 
+<a id="Escopo"></a>
 ## 📁 6. Escopo
 
 O projeto utilizará uma base de dados fictícia, construída para simular a operação de uma rede de varejo.
@@ -101,8 +113,9 @@ O projeto utilizará uma base de dados fictícia, construída para simular a ope
 - Histórico de estoque.
 - Registro de oportunidades perdidas e seus respectivos motivos.
 
-[📖 Voltar ao sumário](#sumario)
+<a href="#Sumário">📖 Voltar ao Sumário</a>
 
+<a id="BancoDeDados"></a>
 ## 🗄️ 7. Construção do banco de dados
 
 Para analisar os dados, precisamos primeiro ter dados!
@@ -167,8 +180,9 @@ Serão criadas as oito tabelas, seus relacionamentos, restrições e regras de i
 
 Também serão tratadas nessa etapa algumas regras que não puderam ser representadas diretamente no modelo lógico devido às limitações da ferramenta de modelagem.
 
-[📖 Voltar ao sumário](#sumario)
+<a href="#Sumário">📖 Voltar ao Sumário</a>
 
+<a id="Resultados"></a>
 ## 📈 8. Resultados esperados
 
 Ao final do desenvolvimento, o RADAR deverá apresentar uma solução analítica composta por:
@@ -182,4 +196,4 @@ Ao final do desenvolvimento, o RADAR deverá apresentar uma solução analítica
 
 O objetivo é demonstrar, na prática, como dados operacionais podem ser organizados, tratados e transformados em informações úteis para a tomada de decisão.
 
-[📖 Voltar ao sumário](#sumario)
+<a href="#Sumário">📖 Voltar ao Sumário</a>
