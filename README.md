@@ -1,5 +1,5 @@
  <a id="Sumário"></a>
- <div align="center">
+<div align="center">
 
 # 📡 RADAR
 
@@ -25,8 +25,9 @@ Transformando dados operacionais em inteligência para decisões estratégicas.
 
 <a href="#Tecnologias">🚀 Tecnologias</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
 <a href="#Escopo">📁 Escopo</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+<a href="#Resultados">🏆 Resultados esperados</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
 <a href="#BancoDeDados">🗄️ Banco de dados</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-<a href="#Resultados">🏆 Resultados</a>
+<a href="#ProximosPassos">👣 Próximos passos</a>
 
 ---
 
@@ -116,8 +117,24 @@ O projeto utilizará uma base de dados fictícia, construída para simular a ope
 
 <a href="#Sumário">📖 Voltar ao Sumário</a>
 
+<a id="Resultados"></a>
+## 🏆 7. Resultados esperados
+
+Ao final do desenvolvimento, o RADAR deverá apresentar uma solução analítica composta por:
+
+- Banco de dados relacional estruturado no PostgreSQL.
+- Base de dados fictícia com informações de vendas, produtos, estoque e oportunidades perdidas.
+- Consultas SQL para extração e análise de informações.
+- Processo de tratamento e análise de dados utilizando Python e Pandas.
+- Indicadores de desempenho comercial e oportunidades perdidas.
+- Dashboard interativo desenvolvido no Power BI.
+
+O objetivo é demonstrar, na prática, como dados operacionais podem ser organizados, tratados e transformados em informações úteis para a tomada de decisão.
+
+<a href="#Sumário">📖 Voltar ao Sumário</a>
+
 <a id="BancoDeDados"></a>
-## 🗄️ 7. Construção do banco de dados
+## 🗄️ 8. Construção do banco de dados
 
 Para analisar os dados, precisamos primeiro ter dados!
 
@@ -127,7 +144,7 @@ O banco será relacional e desenvolvido no PostgreSQL. Sua estrutura foi planeja
 
 Antes de começar a criar as tabelas, precisamos definir como essas informações serão organizadas. Por isso, o desenvolvimento do banco começa pela modelagem de dados.
 
-### 7.1. Modelagem conceitual
+### 8.1. Modelagem conceitual
 
 A primeira etapa foi a construção do **modelo conceitual**, utilizando o brModelo.
 
@@ -150,11 +167,9 @@ O resultado foi um diagrama que representa a estrutura geral do banco e como ess
 
 <img width="1014" height="585" alt="image" src="https://github.com/user-attachments/assets/adf9ec39-a9ff-46bf-a018-014ee9a83cdc" />
 
-
-
 **VEJA MAIS EM:** `docs/modelo_conceitual.png` e `docs/modelagem_conceitual.md`.
 
-### 7.2. Modelagem lógica
+### 8.2. Modelagem lógica
 
 Com a estrutura conceitual definida, avançamos para o **modelo lógico**.
 
@@ -173,32 +188,125 @@ Essa etapa permite transformar o diagrama conceitual em uma estrutura mais próx
 
 <img width="735" height="688" alt="image" src="https://github.com/user-attachments/assets/1a342477-7823-45ff-b52d-71067bd9052f" />
 
-
-
 **VEJA MAIS EM:** `docs/modelo_logico.png` e `docs/modelagem_logica.md`.
 
-### 7.3. Modelagem física
+### 8.3. Modelagem física
 
-A próxima etapa será implementar o modelo no PostgreSQL.
+Com o modelo lógico definido, a próxima etapa foi implementar a estrutura do banco de dados no **PostgreSQL**.
 
-Serão criadas as oito tabelas, seus relacionamentos, restrições e regras de integridade, considerando os recursos específicos do banco de dados.
+Foram criadas as oito tabelas, seus relacionamentos, chaves primárias e estrangeiras, além das restrições e regras de integridade necessárias para manter a consistência dos dados.
 
-Também serão tratadas nessa etapa algumas regras que não puderam ser representadas diretamente no modelo lógico devido às limitações da ferramenta de modelagem.
+### ```Exemplo de criação da tabela `oportunidades_perdidas`:```
+
+```sql
+CREATE TABLE oportunidades_perdidas (
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    id_motivo INT NOT NULL,
+    id_loja INT NOT NULL,
+    data_hora TIMESTAMP NOT NULL,
+    sku_produto INT,
+    qtd_pendente INT CHECK (qtd_pendente > 0),
+    estoque_disponivel INT CHECK (estoque_disponivel >= 0),
+    valor_estimado NUMERIC(12,2) CHECK (valor_estimado >= 0),
+
+    FOREIGN KEY (id_motivo) REFERENCES motivos_perda(id),
+    FOREIGN KEY (id_loja) REFERENCES lojas(id),
+    FOREIGN KEY (sku_produto) REFERENCES produtos(sku)
+);
+```
+
+Durante a implementação, também foram ajustadas algumas regras que não puderam ser representadas diretamente no modelo lógico devido às limitações da ferramenta de modelagem.
+
+A criação das oito tabelas foi concluída e confirmada por meio de uma consulta ao catálogo do PostgreSQL, desenvolvida com auxílio de IA.
+
+### ```Querry:```
+```sql
+SELECT
+    c.table_name AS tabela,
+    c.column_name AS coluna,
+    c.data_type AS tipo,
+    c.is_nullable AS nulo,
+    CASE
+        WHEN pk.column_name IS NOT NULL THEN 'PK'
+        WHEN fk.column_name IS NOT NULL THEN 'FK'
+        ELSE '-'
+    END AS chave
+FROM information_schema.columns c
+
+LEFT JOIN information_schema.key_column_usage pk
+    ON c.table_schema = pk.table_schema
+    AND c.table_name = pk.table_name
+    AND c.column_name = pk.column_name
+
+LEFT JOIN information_schema.key_column_usage fk
+    ON c.table_schema = fk.table_schema
+    AND c.table_name = fk.table_name
+    AND c.column_name = fk.column_name
+
+WHERE c.table_schema = 'public'
+ORDER BY c.table_name, c.ordinal_position;
+```
+
+O resultado dessa etapa é a estrutura física do banco de dados, pronta para receber os dados que serão utilizados nas análises:
+
+### Dicionário de Dados
+
+| Tabela | Coluna | Tipo de Dado | Nulo? | Chave |
+| :--- | :--- | :--- | :---: | :---: |
+| **`categorias`** | `id` | `integer` | Não | `PK` |
+| | `nome` | `varchar` | Não | — |
+| **`produtos`** | `sku` | `integer` | Não | `PK` |
+| | `nome` | `varchar` | Não | — |
+| | `id_categoria` | `integer` | Sim | `FK` |
+| | `preco` | `numeric` | Não | — |
+| | `custo` | `numeric` | Não | — |
+| **`lojas`** | `id` | `integer` | Não | `PK` |
+| | `nome` | `varchar` | Não | — |
+| | `cidade` | `varchar` | Não | — |
+| | `estado` | `char` | Não | — |
+| **`historico_estoque`** | `id` | `integer` | Não | `PK` |
+| | `id_loja` | `integer` | Não | `FK` |
+| | `sku_produto` | `integer` | Não | `FK` |
+| | `data` | `date` | Não | — |
+| | `qtd_estoque` | `integer` | Não | — |
+| **`vendas`** | `id` | `integer` | Não | `PK` |
+| | `nsu` | `varchar` | Não | — |
+| | `data_hora` | `timestamp` | Não | — |
+| | `id_loja` | `integer` | Não | `FK` |
+| | `canal` | `varchar` | Não | — |
+| **`itens_venda`** | `id` | `integer` | Não | `PK` |
+| | `id_venda` | `integer` | Não | `FK` |
+| | `sku_produto` | `integer` | Não | `FK` |
+| | `qtd` | `integer` | Não | — |
+| | `preco` | `numeric` | Não | — |
+| **`motivos_perda`** | `id` | `integer` | Não | `PK` |
+| | `nome` | `varchar` | Não | — |
+| **`oportunidades_perdidas`** | `id` | `integer` | Não | `PK` |
+| | `id_motivo` | `integer` | Não | `FK` |
+| | `id_loja` | `integer` | Não | `FK` |
+| | `data_hora` | `timestamp` | Não | — |
+| | `sku_produto` | `integer` | Sim | `FK` |
+| | `qtd_pendente` | `integer` | Sim | — |
+| | `estoque_disponivel` | `integer` | Sim | — |
+| | `valor_estimado` | `numeric` | Sim | — |
+
+### 8.4. Estrutura final do banco de dados (`Projeto_Radar`)
+#### Diagrama Entidade-Relacionamento (DER):
+
+[![](https://mermaid.ink/img/pako:eNqlVV1P2zAU_SuWnwsqHR9t3iqabdkG6drAw1TJsuJL6hH7BtvJgNL_PqUp0ICBAnlI5PuV43PPtRc0RQE0oGBGkmeGq5kmhJDjYRJ-iyfRcEoWjaV-pHaQgSFSkPHPR3M654anDgyruLmROiMaFTT-ZfP5Hk2TeBIdxyycJvHvs3CLso9mluNfTr56fPayZIVBUTps-QV3UL_485QrJxhYh1dlG2KUhKdTdh6ejobvA1eBFu9DtwHl0ahLBUampDCQYgvZr_jHp_vg96dScOGLIGAdF20YJ3ESncdTNg4nW1G0hSzicTxJzk6j0XAUNoWj0VZb3aBfoZOVn1-fcpxU9d5Uwf5JN8fSsdrCblE3gmFzNPxDrWQFaAHawXPvWm9MSFuglhXkz_te8RxNrUypnjI_nsSjsyT2EmMvy3eJYIOblDvI0Mg2QR4dbprT0ro2utXIfFCftvx0Z3xN9iida557purubmcHF57zKSAFWlvKJx14JV6hlu4B4pqVdfzm4fJ65XZkfbZIgQzUk2hsol8YoICArjCvwDe5d2-kpjm3Vl7IlHuIejHLQCatu9_9xv2xRvqA_I0frHmrC_Jc3nLaoZmRggbOlNChCozi9ZKu9Dajbg4KZjQgM2pAlNc7KeZoZnSml7RDC67_IKr7bINlNqfBBc8trJw0WNBrGvQO9nYP-91B92Cv19sf9AeHHXpDg_0vu93B0aDX7Q96_b3Do2WH3q6qdXf7RwcdCqJu-Elzg64u0uV_R9g9aQ?type=png)](https://mermaid.live/edit#pako:eNqtVdtS2zAQ_RWNngMTUi6J3zLEbd0WnCaGh45nNBprcVQsrZFktxDy7x3nUlyilNDiB4-tvejo7NnVnGYogAYUzEjy3HCVmlQTQsj5MAk_xJNoOCXzzVrzSO0gB0OkIOPPbUM244ZnDgyrubmXOicaFWw8FpuPj9E0iSfReczCaRJ_vQr3TP9kYAV-5-S912pvK1YaFJXDZx6CO2he3Bd25wQD6_Cu2gYcJeHllF2Hl6Ph66HWoMXrsbZgtZd1pcDIjJQGMtzC-SX-9Ea18ntkUnDh9yFgHRfbkC7iJLqOp2wcTvYmb08ZxeN4klxdRqPhKFxtEI32Pn6rQAqdrHfx79eak6o5ryrZD-lmWDnWrLAH1CuBsRka_s8FZyVoAdqBz77WKBPSlqhlDYVPHzUv0DR6lspXlfEkHl0l8Q6y7G31arG0-Mq4gxyNfE6aV7ttQ1ZZt4112Xb_oWpbvUnl_ELw9AjXvNjRmY-PBwc498y_gJRobSW36vOXCIVauhbYNU_riPbIein7n77NvJICGagtf1z572i8gICusajB3_uPLwRnBbdW3siMe0nbGWcgl9Y98dC6tdZ4f-N_cZM1h01SXsgHTjs0N1LQwJkKOlSBUbz5pfMmOKVuBgpSGpCUGhDVz4MMCzQpTfWCdmjJ9TdEtYk2WOUzGtzwwsLSSIM5_UmD3snR4Wm_O-ieHPV6x4P-4LRD72lw_O6wOzgb9Lr9Qa9_dHq26NCHZbbuYf_spENBNOW_WN3dyyt88QsE8W5_)
+
+**VEJA MAIS EM:** `docs/modelo_fisico.sql` e `docs/modelagem_fisica.md`.
 
 <a href="#Sumário">📖 Voltar ao Sumário</a>
 
-<a id="Resultados"></a>
-## 📈 8. Resultados esperados
+<a id="ProximosPassos"></a>
+## 👣 9. Próximos passos
 
-Ao final do desenvolvimento, o RADAR deverá apresentar uma solução analítica composta por:
-
-- Banco de dados relacional estruturado no PostgreSQL.
-- Base de dados fictícia com informações de vendas, produtos, estoque e oportunidades perdidas.
-- Consultas SQL para extração e análise de informações.
-- Processo de tratamento e análise de dados utilizando Python e Pandas.
-- Indicadores de desempenho comercial e oportunidades perdidas.
-- Dashboard interativo desenvolvido no Power BI.
-
-O objetivo é demonstrar, na prática, como dados operacionais podem ser organizados, tratados e transformados em informações úteis para a tomada de decisão.
+1. Gerar e inserir dados fictícios para lojas, produtos, vendas, histórico de estoque e oportunidades perdidas;
+2. Validar a integridade e a consistência dos dados;
+3. Desenvolver consultas SQL para análise de vendas, estoque e oportunidades perdidas;
+4. Realizar o tratamento e a análise dos dados utilizando Python e Pandas;
+5. Desenvolver indicadores para acompanhar o desempenho comercial e as oportunidades perdidas;
+6. Construir dashboards interativos no Power BI.
 
 <a href="#Sumário">📖 Voltar ao Sumário</a>
