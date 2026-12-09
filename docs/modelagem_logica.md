@@ -1,12 +1,12 @@
-# RADAR - Documentação da Modelagem Lógica 
+# RADAR - Documentação da Modelagem Lógica
 
-**Projeto:** RADAR — Inteligência de Vendas e Oportunidades Perdidas  
+**Projeto:** RADAR — Inteligência de Vendas e Oportunidades Perdidas
 
-**Autor:** Juan Vitor Amorim  
+**Autor:** Juan Vitor Amorim
 
-**Etapa:** Modelagem lógica  
+**Etapa:** Modelagem lógica
 
-**Ferramenta:** de modelagem: brModelo
+**Ferramenta de modelagem:** brModelo
 
 **Status:** Concluída, com pendências para a modelagem física.
 
@@ -31,7 +31,7 @@ O banco de dados foi organizado em oito tabelas:
 | `itens_venda` | Registra os produtos e suas respectivas quantidades e preços em cada venda. |
 | `historico_estoque` | Armazena o histórico diário de estoque por loja e produto. |
 | `motivos_perda` | Mantém o cadastro dos motivos relacionados às oportunidades perdidas. |
-| `oportunidades_perdidas` | Registra oportunidades de venda não concretizadas e informações relacionadas à possível recuperação. |
+| `oportunidades_perdidas` | Registra oportunidades de venda não concretizadas e informações relacionadas às ocorrências. |
 
 ## 3. Chaves e relacionamentos
 
@@ -46,7 +46,7 @@ As chaves primárias identificam individualmente os registros de cada tabela. As
 | `historico_estoque` | `id_loja` | `lojas.id` |
 | `historico_estoque` | `sku_produto` | `produtos.sku` |
 | `oportunidades_perdidas` | `id_loja` | `lojas.id` |
-| `oportunidades_perdidas` | `id_motivo_perda` | `motivos_perda.id` |
+| `oportunidades_perdidas` | `id_motivo` | `motivos_perda.id` |
 | `oportunidades_perdidas` | `sku_produto` | `produtos.sku` |
 
 A FK `sku_produto` em `oportunidades_perdidas` aceita valores nulos, permitindo registrar ocorrências que não estejam associadas a um produto específico.
@@ -78,9 +78,7 @@ Foi realizada a revisão da obrigatoriedade dos atributos de todas as tabelas.
 
 Os campos obrigatórios foram configurados como `NOT NULL`, enquanto os campos que podem não possuir informação aplicável foram configurados para aceitar `NULL`.
 
-Em especial, a tabela `oportunidades_perdidas` permite ausência de produto identificado, quantidade solicitada, estoque disponível ou valor estimado, conforme a natureza da ocorrência.
-
-O campo `qtd_recuperada` deverá receber o valor padrão `0` na implementação física, quando aplicável.
+Em especial, a tabela `oportunidades_perdidas` permite ausência de produto identificado, quantidade pendente, estoque disponível ou valor estimado, conforme a natureza da ocorrência.
 
 ## 6. Restrições de unicidade
 
@@ -108,9 +106,9 @@ A FK `sku_produto` já está configurada para aceitar `NULL`.
 
 ### 7.2. Vendas e itens de venda
 
-Será implementada uma regra para garantir que cada venda possua pelo menos um item associado.
+Cada venda concluída deverá possuir pelo menos um item associado.
 
-Essa regra deverá ser tratada na implementação física, pois o brModelo não permite alterar a cardinalidade no modelo lógico.
+Essa regra será validada durante a geração ou importação dos dados, pois a chave estrangeira convencional não garante que toda venda tenha pelo menos um item.
 
 ## 8. Próximas etapas
 
