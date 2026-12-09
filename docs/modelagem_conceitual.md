@@ -97,9 +97,8 @@ Para este projeto, foi definido que cada oportunidade perdida corresponde a um �
 - `id`: identificador da oportunidade (chave primária).
 - `data_hora`: data e horário da ocorrência.
 - `valor_estimado`: valor potencial estimado da oportunidade.
-- `qtd_solicitada`: quantidade solicitada pelo cliente.
+- `qtd_pendente`: quantidade que não pôde ser atendida.
 - `estoque_disponivel`: quantidade disponível no momento da ocorrência.
-- `quantidade_recuperada`: quantidade posteriormente recuperada.
 
 ## 3. Relacionamentos e cardinalidades
 
@@ -211,8 +210,7 @@ A modelagem considera as seguintes regras:
 8. Cada registro histórico de estoque está associado a uma única loja e a um único produto.
 9. Cada oportunidade perdida está vinculada a uma loja, um produto e um motivo principal.
 10. Uma oportunidade perdida representa a tentativa de comercialização de um único produto.
-11. A quantidade solicitada e a quantidade disponível no momento da ocorrência são registradas para permitir análises de disponibilidade.
-12. A quantidade recuperada representa a parcela da oportunidade que posteriormente se converteu em venda.
+11. A quantidade não atendida e a quantidade disponível no momento da ocorrência são registradas para permitir análises de disponibilidade.
 
 ## 5. Decisões de modelagem
 

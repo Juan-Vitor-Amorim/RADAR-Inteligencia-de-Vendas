@@ -1,4 +1,4 @@
-<a id="Sumário"></a>
+ <a id="Sumário"></a>
  <div align="center">
 
 # 📡 RADAR
@@ -73,7 +73,7 @@ O RADAR busca organizar essas informações para responder perguntas como:
 - Quais são os principais motivos que impedem a realização de vendas?
 - Quais produtos apresentam maior frequência de indisponibilidade?
 - Qual é o valor financeiro potencial das oportunidades perdidas?
-- Quanto dessas oportunidades consegue ser recuperado posteriormente?
+- Existem padrões de perdas relacionados a dias, horários ou lojas específicas?
 
 <a href="#Sumário">📖 Voltar ao Sumário</a>
 
@@ -83,8 +83,8 @@ O RADAR busca organizar essas informações para responder perguntas como:
 - Analisar o desempenho comercial das lojas.
 - Identificar padrões de oportunidades perdidas.
 - Avaliar problemas de disponibilidade de produtos.
-- Estimar o valor potencial das oportunidades.
-- Monitorar indicadores de recuperação de vendas.
+- Estimar o valor potencial das oportunidades não concretizadas.
+- Identificar os principais fatores que impactam negativamente as vendas.
 - Desenvolver recomendações orientadas por dados.
 
 <a href="#Sumário">📖 Voltar ao Sumário</a>
@@ -148,7 +148,9 @@ Nessa etapa, foram identificadas oito entidades principais:
 
 O resultado foi um diagrama que representa a estrutura geral do banco e como essas entidades se relacionam:
 
-<img width="1023" height="603" alt="image" src="https://github.com/user-attachments/assets/792b3296-adba-445a-b889-5cf24d8a7c04" />
+<img width="1014" height="585" alt="image" src="https://github.com/user-attachments/assets/adf9ec39-a9ff-46bf-a018-014ee9a83cdc" />
+
+
 
 **VEJA MAIS EM:** `docs/modelo_conceitual.png` e `docs/modelagem_conceitual.md`.
 
@@ -169,7 +171,9 @@ Foram definidos:
 
 Essa etapa permite transformar o diagrama conceitual em uma estrutura mais próxima da implementação no banco de dados:
 
-<img width="739" height="688" alt="image" src="https://github.com/user-attachments/assets/d45144fc-e3de-485a-95cb-22cc63686056" />
+<img width="735" height="688" alt="image" src="https://github.com/user-attachments/assets/1a342477-7823-45ff-b52d-71067bd9052f" />
+
+
 
 **VEJA MAIS EM:** `docs/modelo_logico.png` e `docs/modelagem_logica.md`.
 
@@ -192,7 +196,7 @@ Ao final do desenvolvimento, o RADAR deverá apresentar uma solução analítica
 - Base de dados fictícia com informações de vendas, produtos, estoque e oportunidades perdidas.
 - Consultas SQL para extração e análise de informações.
 - Processo de tratamento e análise de dados utilizando Python e Pandas.
-- Indicadores de desempenho comercial.
+- Indicadores de desempenho comercial e oportunidades perdidas.
 - Dashboard interativo desenvolvido no Power BI.
 
 O objetivo é demonstrar, na prática, como dados operacionais podem ser organizados, tratados e transformados em informações úteis para a tomada de decisão.
