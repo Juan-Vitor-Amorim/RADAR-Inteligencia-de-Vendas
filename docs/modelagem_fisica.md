@@ -1,4 +1,4 @@
-# Modelagem Física — RADAR
+# RADAR - Documentação da Modelagem Física
 
 ## 1. Objetivo
 
