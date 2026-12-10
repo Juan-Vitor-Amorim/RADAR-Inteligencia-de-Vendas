@@ -726,7 +726,7 @@ Esses registros foram criados intencionalmente para permitir a aplicação de t�
 
 Os comandos utilizados estão organizados no arquivo:
 
-- [`sql/08_oportunidades_inconsistencias.sql`](sql/08_oportunidades_inconsistencias.sql)
+- [`sql/08_oportunidades_inconsistencias.sql`]([sql/08_oportunidades_inconsistencias.sql](https://github.com/Juan-Vitor-Amorim/RADAR-Inteligencia-de-Vendas/blob/main/sql/08_oportunidades_inconcistencias.sql))
 
 #### Uso de inteligência artificial
 
