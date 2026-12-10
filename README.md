@@ -795,11 +795,10 @@ Além disso, foram analisadas as oportunidades perdidas, incluindo as 153 incons
 <a id="ProximosPassos"></a>
 ## 👣 11. Próximos passos
 
-1. Validar a integridade e a consistência dos dados gerados;
-2. Desenvolver consultas SQL para análise de vendas, estoque e oportunidades perdidas;
-3. Realizar o tratamento e a análise dos dados utilizando Python e Pandas;
-4. Desenvolver indicadores para acompanhar o desempenho comercial e as oportunidades perdidas;
-5. Construir dashboards interativos no Power BI;
-6. Documentar os resultados e as recomendações obtidas com as análises.
+1. Desenvolver consultas SQL para análise de vendas, estoque e oportunidades perdidas;
+2. Realizar o tratamento e a análise dos dados utilizando Python e Pandas;
+3. Desenvolver indicadores para acompanhar o desempenho comercial e as oportunidades perdidas;
+4. Construir dashboards interativos no Power BI;
+5. Documentar os resultados e as recomendações obtidas com as análises.
 
 <a href="#Sumário">📖 Voltar ao Sumário</a>
