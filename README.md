@@ -605,18 +605,17 @@ INSERT INTO vendas (id, nsu, data_hora, id_loja, canal)
 OVERRIDING SYSTEM VALUE VALUES
 (1, '000000000001', '2025-01-01 09:23:55', 13, 'Loja física'),
 (2, '000000000002', '2025-01-01 09:55:51', 13, 'E-commerce'),
--- continua...
+-- continua com mais de 136,6 mil vendas...
 
 -- Dados gerados para a tabela itens_venda:
 INSERT INTO itens_venda (id, id_venda, sku_produto, qtd, preco)
 OVERRIDING SYSTEM VALUE VALUES
 (1, 1, 100167, 1, 83.32),
 (2, 2, 100468, 5, 174.67),
--- continua...
+-- continua com mais de 339,2 mil itens em vendas......
 ```
 
 **`sql/05_historico_estoque.sql`**
-#### PS: ☝️ Não foi possível realizar o upload do arquivo acima por exceder o limite de tamanho. O documento corresponde a um dos resultados gerados pelo script de simulação de vendas, totalizando 3,6 milhões de registros de estoque : )
 
 Contém os registros diários de estoque de cada produto em cada loja.
 
@@ -627,8 +626,9 @@ OVERRIDING SYSTEM VALUE VALUES
 (1, 13, 100001, '2025-01-01', 8),
 (2, 13, 100002, '2025-01-01', 6),
 (3, 13, 100003, '2025-01-01', 13);
--- continua...
+-- continua com mais de 3,6 milhões de registros...
 ```
+#### PS: ☝️ Não foi possível realizar o upload do arquivo acima por exceder o limite de tamanho. O documento corresponde a um dos resultados gerados pelo script de simulação de vendas, totalizando 3,6 milhões de registros de estoque : )
 
 **`sql/06_oportunidades_perdidas.sql`**
 
