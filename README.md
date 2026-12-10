@@ -28,7 +28,7 @@ Transformando dados operacionais em inteligência para decisões estratégicas.
 <a href="#BancoDeDados">🗄️ Banco de dados</a>
 <a href="#GeracaoDados">📊 Geração e população dos dados</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
 <a href="#ValidacaoDados">🔎 Validação dos dados</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-<a href="#ProximosPassos">👣 Próximos passos</a>
+<a href="#ProximosPassos">👣 Próximos passos</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
 
 ---
 
