@@ -222,7 +222,7 @@ CREATE TABLE oportunidades_perdidas (
 
 Durante a implementação, também foram ajustadas algumas regras que não puderam ser representadas diretamente no modelo lógico devido às limitações da ferramenta de modelagem.
 
-A criação das oito tabelas foi concluída e conferida por meio de uma consulta ao catálogo do PostgreSQL, desenvolvida com auxílio de IA.
+As oito tabelas foram conferidas por meio de uma consulta ao catálogo do PostgreSQL, desenvolvida com auxílio de IA.
 
 #### Consulta de conferência:
 
