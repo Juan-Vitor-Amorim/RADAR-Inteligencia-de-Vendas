@@ -614,6 +614,7 @@ OVERRIDING SYSTEM VALUE VALUES
 (2, 2, 100468, 5, 174.67),
 -- continua com mais de 339,2 mil itens em vendas......
 ```
+---
 
 **`sql/05_historico_estoque.sql`**
 
@@ -630,6 +631,8 @@ OVERRIDING SYSTEM VALUE VALUES
 ```
 #### PS: ☝️ Não foi possível realizar o upload do arquivo acima por exceder o limite de tamanho. O documento corresponde a um dos resultados gerados pelo script de simulação de vendas, totalizando 3,6 milhões de registros de estoque : )
 
+---
+
 **`sql/06_oportunidades_perdidas.sql`**
 
 Contém as oportunidades identificadas durante a simulação, relacionadas à indisponibilidade e à quantidade insuficiente.
@@ -643,6 +646,8 @@ VALUES
 (2, 14, '2025-01-01 16:52:55', 100466, 1, 4, 70.00);
 -- continua...
 ```
+
+---
 
 *Os registros acima são exemplos ilustrativos da estrutura dos arquivos gerados.*
 
