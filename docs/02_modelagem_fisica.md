@@ -1,4 +1,12 @@
-# Modelagem Física — RADAR
+# RADAR — Documentação da Modelagem Física
+
+**Projeto:** RADAR — Inteligência de Vendas e Oportunidades Perdidas
+
+**Autor:** Juan Vitor Amorim
+
+**Etapa:** Modelagem física
+
+**SGBD:** PostgreSQL
 
 ## 1. Objetivo
 

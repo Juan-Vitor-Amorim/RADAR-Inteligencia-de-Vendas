@@ -1,0 +1,7 @@
+# Arquivos com variáveis de ambiente e credenciais
+.env
+.env.*
+!.env.example
+
+# Arquivos SQL gerados com grande volume de dados
+sql/05_historico_estoque.sql
