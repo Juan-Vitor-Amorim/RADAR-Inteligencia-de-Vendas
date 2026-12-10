@@ -22,16 +22,13 @@ Transformando dados operacionais em inteligência para decisões estratégicas.
 <a href="#Origem">💡 Origem</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
 <a href="#Problema">🧠 Problema de negócio</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
 <a href="#Objetivos">🎯 Objetivos</a>
-
 <a href="#Tecnologias">🚀 Tecnologias</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
 <a href="#Escopo">📁 Escopo</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
 <a href="#Resultados">🏆 Resultados esperados</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
 <a href="#BancoDeDados">🗄️ Banco de dados</a>
-
 <a href="#GeracaoDados">📊 Geração e população dos dados</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-<a href="#ProximosPassos">👣 Próximos passos</a>
-
 <a href="#ValidacaoDados">🔎 Validação dos dados</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+<a href="#ProximosPassos">👣 Próximos passos</a>
 
 ---
 
