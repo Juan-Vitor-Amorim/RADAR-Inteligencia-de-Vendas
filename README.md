@@ -27,8 +27,9 @@ Transformando dados operacionais em inteligência para decisões estratégicas.
 
 <a href="#Resultados">🏆 Resultados esperados</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
 <a href="#BancoDeDados">🗄️ Banco de dados</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-<a href="#GeracaoDados">📊 Geração e população dos dados</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-<a href="#ValidacaoDados">🔎 Validação dos dados</a>
+<a href="#GeracaoDados">📊 Geração dos dados</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+<a href="#ValidacaoDados">🔎 Validação dos dados</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+<a href="#AnalisesComSQL"> 🛢️ Análise e consultas SQL
 
 <a href="#ProximosPassos">👣 Próximos passos</a>
 
@@ -786,20 +787,433 @@ Os testes estruturais não identificaram registros órfãos, duplicidades nos cr
 
 Além disso, foram analisadas as oportunidades perdidas, incluindo as 153 inconsistências inseridas intencionalmente na etapa anterior. Esses registros foram mantidos para serem utilizados nos próximos processos de identificação e tratamento de problemas de qualidade dos dados.
 
-**DOCUMENTAÇÃO:** [`docs/04_validação_dos_dados.md`](docs/04_validação_dos_dados.md).
+**DOCUMENTAÇÃO:** [`docs/04_validacao_dos_dados.md`](docs/04_validacao_dos_dados.md).
 
 **CONSULTAS SQL:** [`sql/09_validacao_dados.sql`](sql/09_validacao_dados.sql).
 
 <a href="#Sumário">📖 Voltar ao Sumário</a>
 
-<a id="ProximosPassos"></a>
-## 👣 11. Próximos passos
+<a id="AnalisesComSQL"></a>
+## 🛢️ 11. Análise exploratória e consultas SQL
 
-1. Validar a integridade e a consistência dos dados gerados;
-2. Desenvolver consultas SQL para análise de vendas, estoque e oportunidades perdidas;
-3. Realizar o tratamento e a análise dos dados utilizando Python e Pandas;
-4. Desenvolver indicadores para acompanhar o desempenho comercial e as oportunidades perdidas;
-5. Construir dashboards interativos no Power BI;
-6. Documentar os resultados e as recomendações obtidas com as análises.
+Com o banco de dados estruturado, populado e validado, iniciamos a etapa de análise exploratória utilizando SQL.
+
+O objetivo foi explorar as informações disponíveis no PostgreSQL, identificar padrões e extrair indicadores relacionados ao desempenho comercial e às oportunidades perdidas.
+
+As consultas foram organizadas de acordo com os principais eixos de análise definidos para o projeto:
+
+- Desempenho de vendas.
+- Desempenho por loja e canal.
+- Produtos e categorias mais vendidos.
+- Oportunidades perdidas por motivo.
+- Valor financeiro potencial das perdas.
+- Relação entre estoque e oportunidades perdidas.
+
+---
+
+### Consulta 01 - Visão geral das vendas
+
+```sql
+SELECT
+	COUNT(DISTINCT v.id) AS total_vendas,
+	SUM(iv.qtd) AS unidades_vendidas,
+	ROUND(SUM(iv.qtd * iv.preco), 2) AS faturamento_total,
+	ROUND(SUM(iv.qtd * iv.preco) / COUNT(DISTINCT v.id), 2) AS ticket_medio
+FROM vendas v
+
+INNER JOIN itens_venda iv
+	ON v.id = iv.id_venda
+
+WHERE v.data_hora >= '2025-01-01'
+	AND v.data_hora < '2026-01-01';
+```
+### Resultado:
+
+
+| total_vendas | unidades_vendidas | faturamento_total | ticket_medio
+|:---:|:---:|:---:|:---:|
+|136604	| 1005176 | 74689625.27	| 546.76
+
+
+#### O que já conseguimos observar?
+
+- Foram realizadas 136.604 vendas no período.
+- Foram comercializadas pouco mais de 1 milhão de unidades.
+- Cada venda levou, em média, aproximadamente 7,36 unidades.
+- O faturamento simulado ultrapassou R$ 74,6 milhões.
+- o ticket médio foi de R$ 546,76.
+
+---
+
+### Consulta 02 - Desempenho mensal
+
+```sql
+SELECT
+	EXTRACT(MONTH FROM v.data_hora) AS mes,
+	COUNT(DISTINCT v.id) AS total_vendas,
+	SUM(iv.qtd) AS unidades_vendidas,
+	ROUND(SUM(iv.qtd * iv.preco), 2) AS faturamento_total,
+	ROUND(SUM(iv.qtd * iv.preco) / COUNT(DISTINCT v.id), 2) AS ticket_medio
+FROM vendas v
+
+INNER JOIN itens_venda iv
+	ON v.id = iv.id_venda
+
+WHERE v.data_hora >= '2025-01-01'
+	AND v.data_hora < '2026-01-01'
+
+GROUP BY mes
+
+ORDER BY mes;
+```
+### Resultado:
+
+
+| Mês | Total de vendas | Unidades vendidas | Faturamento | Ticket médio |
+| :--- | :---: | :---: | :---: | :---: |
+| Janeiro | 11.624 | 84.688 | R$ 6.282.209,39 | R$ 540,45 |
+| Fevereiro | 10.534 | 77.048 | R$ 5.722.960,19 | R$ 543,28 |
+| Março | 11.706 | 86.668 | R$ 6.418.363,08 | R$ 548,30 |
+| Abril | 11.386 | 83.827 | R$ 6.272.948,74 | R$ 550,94 |
+| Maio | 11.613 | 85.503 | R$ 6.347.533,86 | R$ 546,59 |
+| Junho | 11.197 | 82.558 | R$ 6.126.547,30 | R$ 547,16 |
+| Julho | 11.709 | 86.614 | R$ 6.413.451,80 | R$ 547,74 |
+| Agosto | 11.435 | 84.308 | R$ 6.308.323,93 | R$ 551,67 |
+| Setembro | 11.042 | 81.763 | R$ 6.070.156,33 | R$ 549,73 |
+| Outubro | 11.415 | 83.938 | R$ 6.193.028,04 | R$ 542,53 |
+| Novembro | 11.275 | 82.960 | R$ 6.183.614,82 | R$ 548,44 |
+| Dezembro | 11.668 | 85.301 | R$ 6.350.487,79 | R$ 544,27 |
+
+
+#### Destaques dos resultados:
+
+| Indicador | Mês | Resultado |
+|:---|:---|:---:|
+| Maior faturamento | Março | R$ 6,42 milhões |
+| Menor faturamento | Fevereiro | R$ 5,72 milhões |
+| Maior ticket médio | Agosto | R$ 551,67 |
+| Menor ticket médio | Janeiro | R$ 540,45 |
+
+---
+
+### Consulta 03 - Faturamento por loja
+
+```sql
+SELECT 
+	l.id AS id_loja,
+	l.nome AS lojas, 
+	COUNT(DISTINCT v.id) AS total_vendas,
+	SUM(iv.qtd) AS unidades_vendidas,
+	ROUND(SUM(iv.qtd * iv.preco), 2) AS faturamento_total,
+	ROUND(SUM(iv.qtd * iv.preco) / COUNT(DISTINCT v.id), 2) AS ticket_medio
+FROM vendas v
+
+INNER JOIN itens_venda iv
+	ON v.id = iv.id_venda
+
+INNER JOIN lojas l
+	ON v.id_loja = l.id
+
+WHERE v.data_hora >= '2025-01-01'
+	AND v.data_hora < '2026-01-01'
+
+GROUP BY l.id, lojas
+
+ORDER BY faturamento_total DESC;
+```
+
+### Resultado:
+
+
+| Loja | Faturamento (R$ mi) |
+| :--- | :---: |
+| Sorocaba | 4.655 |
+| Itaquera | 4.649 |
+| Santana | 4.409 |
+| Santo Amaro | 4.322 |
+| Osasco | 4.242 |
+| Jardim Miriam | 4.225 |
+| Campinas | 4.053 |
+| Diadema | 3.980 |
+| São Bernardo | 3.871 |
+| Lapa | 3.831 |
+| Pinheiros | 3.568 |
+| Tatuapé | 3.485 |
+| Guarulhos | 3.436 |
+| Santos | 3.350 |
+| Santo André | 3.336 |
+| Mooca | 3.154 |
+| Campo Limpo | 3.077 |
+| Vila Mariana | 3.072 |
+| São Caetano | 3.056 |
+| Ribeirão Preto | 2.918 |
+
+
+#### Destaques por Loja:
+
+| Indicador | Loja | Faturamento | Vendas | Ticket Médio
+|---|---|---|---:|---:|
+| Maior faturamento | Sorocaba Centro | R$ 4.655.395,87 | 8.513 | R$ 546,86
+| Maior Volume de Vendas | Itaquera | R$ 4.648.501,96 | 8.647 | R$ 537,59
+| Maior ticket médio | São Caetano Centro | R$ 3.055.886,84 | 5.438 | R$ 561,95
+| Menor Faturamento | Ribeirão Preto Centro | R$ 2.918.489,22 | 5.369 | R$ 543.58
+
+---
+
+### Consulta 04 - Desempenho por categoria
+
+```sql
+SELECT
+	c.nome AS categoria,
+	COUNT(DISTINCT v.id) AS total_vendas,
+	SUM(iv.qtd) AS unidades_vendidas,
+	ROUND(SUM(iv.qtd * iv.preco), 2) AS faturamento_total,
+	ROUND(SUM(iv.qtd * iv.preco) / COUNT(DISTINCT v.id), 2) AS ticket_medio
+FROM vendas v
+
+INNER JOIN itens_venda iv
+	ON v.id = iv.id_venda
+
+INNER JOIN produtos p
+	ON iv.sku_produto = p.sku
+
+INNER JOIN categorias c
+	ON p.id_categoria = c.id
+
+WHERE v.data_hora >= '2025-01-01'
+	AND v.data_hora < '2026-01-01'
+
+GROUP BY c.nome
+
+ORDER BY faturamento_total DESC;
+```
+### Resultado:
+
+| Categoria | Total de vendas | Unidades vendidas | Faturamento | Ticket médio |
+| :--- | :---: | :---: | :---: | :---: |
+| Medicamentos | 85.583 | 360.560 | R$ 27.575.873,36 | R$ 322,21 |
+| Dermocosméticos | 24.826 | 79.719 | R$ 9.999.083,94 | R$ 402,77 |
+| Beleza e cuidados | 27.273 | 88.189 | R$ 9.021.969,37 | R$ 330,80 |
+| Vitaminas e suplementos | 22.403 | 70.524 | R$ 6.683.542,52 | R$ 298,33 |
+| Higiene pessoal | 42.795 | 146.523 | R$ 6.083.958,23 | R$ 142,17 |
+| Perfumaria | 17.005 | 52.765 | R$ 4.823.518,40 | R$ 283,65 |
+| Bebê e infantil | 21.088 | 66.671 | R$ 3.877.158,38 | R$ 183,86 |
+| Ortopedia e mobilidade | 6.274 | 18.714 | R$ 2.138.534,30 | R$ 340,86 |
+| Cuidados bucais | 15.734 | 48.920 | R$ 1.521.812,84 | R$ 96,72 |
+| Cuidados com a saúde | 7.755 | 23.454 | R$ 1.400.259,00 | R$ 180,56 |
+| Primeiros socorros | 10.353 | 31.607 | R$ 1.070.882,40 | R$ 103,44 |
+| Conveniência | 5.871 | 17.530 | R$ 493.032,53 | R$ 83,98 |
+
+#### O que podemos interpretar?
+1. Medicamentos lidera com folga: faturou aproximadamente R$ 27,58 milhões, quase 2,76 vezes o faturamento de Dermocosméticos, segunda colocada.
+2. Dermocosméticos tem um ticket elevado: R$ 402,77 por venda que incluiu essa categoria. É o segundo maior ticket médio.
+3. Ortopedia e mobilidade tem o maior ticket médio: apesar de participar de menos vendas, apresenta R$ 340,86 por venda com essa categoria.
+4. Conveniência tem o menor faturamento: R$ 493 mil e ticket médio de R$ 83,98.
+Uma observação importante sobre ticket_medio: ele representa o faturamento da categoria dividido pelas vendas que incluíram pelo menos um produto dela. Uma mesma venda pode aparecer em várias categorias. Portanto, não devemos somar os tickets médios das categorias nem interpretá-los como o ticket médio geral da loja.
+
+---
+
+### Consulta 05 - Desempenho por canal de venda
+
+```sql
+SELECT
+	v.canal AS canal,
+	COUNT(DISTINCT v.id) AS total_vendas,
+	SUM(iv.qtd) AS unidades_vendidas,
+	ROUND(SUM(iv.qtd * iv.preco), 2) AS faturamento_total,
+	ROUND(SUM(iv.qtd * iv.preco) / COUNT(DISTINCT v.id), 2) AS ticket_medio
+FROM vendas v
+
+INNER JOIN itens_venda iv
+ON v.id = iv.id_venda
+
+WHERE v.data_hora >= '2025-01-01' AND v.data_hora < '2026-01-01'
+
+GROUP BY canal
+
+ORDER BY faturamento_total DESC;
+```
+### Resultado:
+
+| Canal | Total de vendas | Unidades vendidas | Faturamento | Ticket médio |
+| :--- | :---: | :---: | :---: | :---: |
+| Loja física | 102.451 | 752.930 | R$ 55.978.316,82 | R$ 546,39 |
+| E-commerce | 20.465 | 151.047 | R$ 11.201.573,30 | R$ 547,35 |
+| Aplicativo | 13.688 | 101.199 | R$ 7.509.735,15 | R$ 548,64 |
+
+#### Destaques:
+- Loja física: representa aproximadamente 74,95% do faturamento total.
+- E-commerce: representa aproximadamente 15% do faturamento.
+- Aplicativo: representa aproximadamente 10,05% do faturamento.
+- Maior ticket médio: Aplicativo, com R$ 548,64.
+- Menor ticket médio: Loja física, com R$ 546,39.
+O ponto mais interessante é que, apesar da enorme diferença no volume de vendas, os tickets médios são muito próximos.
+
+---
+
+### Consulta 06 - Análise dos motivos de oportunidades perdidas
+
+``` sql
+SELECT
+	mp.nome AS motivo_perda,
+	COUNT(op.id) AS total_ocorrencias,
+	COUNT(DISTINCT op.id_loja) AS lojas_afetadas,
+	SUM(op.valor_estimado) AS valor_potencial,
+	ROUND(AVG(op.valor_estimado), 2) AS valor_medio
+FROM oportunidades_perdidas op
+
+INNER JOIN motivos_perda mp
+	ON op.id_motivo = mp.id
+
+WHERE op.data_hora >= '2025-01-01'
+	AND op.data_hora < '2026-01-01'
+
+GROUP BY motivo_perda
+
+ORDER BY valor_potencial DESC;
+```
+
+### Resultado:
+
+| Motivo | Ocorrências | Lojas afetadas | Receita estimada perdida | Ticket médio perdido |
+| :--- | :---: | :---: | :---: | :---: |
+| Atendimento | 1.500 | 20 | — | — |
+| Fila | 1.750 | 20 | — | — |
+| Quantidade insuficiente | 7.230 | 20 | R$ 922.694,96 | R$ 128,15 |
+| Indisponibilidade | 3.163 | 20 | R$ 722.568,50 | R$ 228,44 |
+| Preço | 1.795 | 20 | R$ 133.065,43 | R$ 75,39 |
+
+#### Principais observações
+- Quantidade insuficiente lidera em volume e valor potencial estimado.
+- Indisponibilidade tem menos ocorrências, mas apresenta o maior valor médio por oportunidade: R$ 228,44.
+- Preço apresenta o menor valor médio: R$ 75,39.
+- Atendimento e Fila não possuem valor estimado, conforme a lógica de preenchimento da base.
+Somando apenas os motivos com valores registrados, temos R$ 1.778.328,89 em valor potencial estimado.
+
+---
+
+### Consulta 07 - Ranking geral das lojas
+
+``` SQL
+SELECT
+	l.nome AS loja_afetada,
+	COUNT(op.id) AS total_ocorrencias,
+	SUM(op.valor_estimado) AS valor_potencial,
+	ROUND(AVG(op.valor_estimado), 2) AS valor_medio
+FROM oportunidades_perdidas op
+
+INNER JOIN lojas l
+	ON op.id_loja = l.id
+
+WHERE op.data_hora >= '2025-01-01'
+	AND op.data_hora < '2026-01-01'
+
+GROUP BY loja_afetada
+
+ORDER BY total_ocorrencias DESC;
+```
+### Resumo
+
+| Indicador | Loja | Resultado |
+| :--- | :--- | :---: |
+| **Mais ocorrências** | Itaquera | 902 |
+| **Menos ocorrências** | Campo Limpo | 640 |
+| **Maior valor potencial** | Sorocaba Centro | R$ 112.391,44 |
+| **Menor valor potencial** | Campo Limpo | R$ 67.144,78 |
+| **Maior valor médio** | Osasco Centro | R$ 156,69 |
+| **Menor valor médio** | Mooca | R$ 138,03 |
+
+#### 1. Interpretação
+Itaquera lidera em quantidade de ocorrências, com 902 registros, mas Sorocaba Centro apresenta o maior valor potencial, mesmo tendo 22 ocorrências a menos.
+
+Isso acontece porque o valor médio estimado das oportunidades varia entre as lojas.
+
+Outro destaque é Osasco Centro: possui o quarto maior volume de ocorrências, mas apresenta o maior valor médio por oportunidade, R$ 156,69.
+
+#### 2. Um cuidado importante com essa análise
+As lojas possuem volumes diferentes de vendas. Por isso, comparar somente a quantidade absoluta de oportunidades perdidas pode ser enganoso.
+
+Uma loja com mais atendimentos naturalmente pode registrar mais ocorrências.
+
+Uma análise interessante seria calcular a relação entre oportunidades perdidas e vendas realizadas por loja. Assim, teríamos uma visão proporcional, e não apenas números absolutos.
+
+---
+
+### Consulta 08 - Relação entre estoque e oportunidades perdidas
+
+``` sql
+SELECT
+    CASE
+        WHEN estoque_disponivel = 0 THEN 'Estoque zerado'
+        WHEN estoque_disponivel > 0 THEN 'Estoque disponível'
+        ELSE 'Estoque não informado'
+    END AS situacao_estoque,
+    COUNT(*) AS total_oportunidades,
+    SUM(qtd_pendente) AS unidades_nao_atendidas,
+    SUM(valor_estimado) AS valor_potencial
+FROM oportunidades_perdidas
+
+WHERE data_hora >= '2025-01-01'
+    AND data_hora < '2026-01-01'
+
+GROUP BY situacao_estoque
+
+ORDER BY total_oportunidades DESC;
+```
+
+### Resultado
+
+| Situação do estoque | Ocorrências | Unidades perdidas | Valor potencial perdido |
+| :--- | :---: | :---: | :---: |
+| Estoque disponível | 9.037 | 14.078 | R$ 1.057.387,17 |
+| Estoque não informado | 3.280 | 75 | R$ 5.219,51 |
+| Estoque zerado | 3.121 | 9.443 | R$ 715.722,21 |
+
+#### Principal observação
+58,5% das oportunidades ocorreram com estoque disponível. Isso pode estar relacionado a situações em que a quantidade disponível não atendia à demanda ou a perdas por preço.
+
+Já os casos de estoque zerado representam aproximadamente 40,3% do valor potencial total.
+
+Os 3.280 registros sem estoque informado também merecem atenção: isso não significa necessariamente estoque desconhecido na operação, mas ausência desse dado no registro.
+
+---
+
+### **Principais resultados**
+
+As consultas apresentadas nesta seção representam os principais indicadores e resultados obtidos durante a análise exploratória.
+
+Entre os destaques, estão:
+
+- **Vendas:** 136.604 registros e faturamento  de R$ 74.689.625,27.
+
+- **Produtos:** Medicamentos apresentou o maior faturamento entre as categorias, com R$ 27.575.873,36.
+
+- **Lojas:** Sorocaba Centro liderou o faturamento anual, com R$ 4.655.395,87.
+
+- **Oportunidades perdidas:** foram identificadas 15.438 ocorrências.
+
+- **Valor potencial:** R$ 1.778.328,89 em oportunidades com estimativa financeira disponível.
+
+- **Estoque:** 58,5% das oportunidades foram registradas com estoque disponível.
+
+### **Consultas e documentação complementar**
+
+Além das consultas principais apresentadas aqui, foram desenvolvidas outras consultas para aprofundar algumas análises, como comparações mensais, desempenho detalhado por loja e canal e distribuição das oportunidades perdidas.
+
+Essas consultas complementares, seus resultados e respectivas interpretações estão disponíveis na documentação da etapa e no arquivo SQL:
+
+**DOCUMENTAÇÃO:** [`docs/05_analise_com_sql.md`](docs/05_analise_com_sql.md).
+
+**CONSULTAS SQL:** [`sql/10_analise_exploratoria.sql`](sql/10_analise_exploratoria.sql)
+
+<a href="#Sumário">📖 Voltar ao Sumário</a>
+
+<a id="ProximosPassos"></a>
+## 👣 12. Próximos passos
+
+1. Realizar o tratamento e a análise dos dados utilizando Python e Pandas;
+2. Desenvolver indicadores para acompanhar o desempenho comercial e as oportunidades perdidas;
+3. Construir dashboards interativos no Power BI;
+4. Documentar os resultados e as recomendações obtidas com as análises.
 
 <a href="#Sumário">📖 Voltar ao Sumário</a>
