@@ -29,8 +29,8 @@ Transformando dados operacionais em inteligência para decisões estratégicas.
 <a href="#BancoDeDados">🗄️ Banco de dados</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
 <a href="#GeracaoDados">📊 Geração dos dados</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
 <a href="#ValidacaoDados">🔎 Validação dos dados</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-<a href="#AnalisesComSQL"> 🛢️ Análise e consultas SQL
 
+<a href="#AnalisesComSQL"> 🛢️ Análise e consultas SQL</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
 <a href="#ProximosPassos">👣 Próximos passos</a>
 
 ---
